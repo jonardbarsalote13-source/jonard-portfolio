@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Jonard Portfolio</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial,sans-serif;
+}
+
+body{
+    background:radial-gradient(circle at top left,#00f5ff,#12002f 35%,#ff00a8 75%,#050010);
+    color:#fff;
+    min-height:100vh;
+    overflow:hidden;
+}
+
+/* ===== ENTER PAGE ===== */
+#intro{
+    position:fixed;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    z-index:9999;
+    overflow:hidden;
+    background:
+    radial-gradient(circle at top left,#00f5ff 0%,#081e72 28%,#2b004f 55%,#ff00a8 100%);
+    transition:1s;
+}
+
+/* stars */
+#intro::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background-image:
+    radial-gradient(#ffffff 1px,transparent 1px),
+    radial-gradient(#ffffff 1px,transparent 1px);
+    background-size:42px 42px,75px 75px;
+    background-position:0 0,25px 20px;
+    opacity:.45;
+}
+
+/* neon floor */
+#intro::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:0;
+    width:100%;
+    height:45%;
+    background:
+    repeating-linear-gradient(
+    to right,
+    rgba(0,245,255,.8) 0 2px,
+    transparent 2px 70px),
+    repeating-linear-gradient(
+    to top,
+    rgba(0,245,255,.8) 0 2px,
+    transparent 2px 60px);
+    transform:perspective(420px) rotateX(75deg);
+    transform-origin:bottom;
+    opacity:.6;
+}
+
+.fade-out{
+    opacity:0;
+    transform:scale(1.3);
+    filter:blur(10px);
+}
+
+.arcade-box{
+    position:relative;
+    z-index:2;
+    text-align:center;
+}
+
+.small-text{
+    display:none;
+}
+
+.big-title{
+    font-size:95px;
+    line-height:1;
+    font-weight:900;
+    text-transform:uppercase;
+    background:linear-gradient(90deg,#00f5ff,#8a7dff,#ff00a8);
+    -webkit-background-clip:text;
+    color:transparent;
+    text-shadow:
+    4px 4px 0 rgba(0,0,0,.45),
+    0 0 10px #00f5ff,
+    0 0 20px #ff00a8;
+}
+
+.sub-title{
+    margin-top:25px;
+    font-size:28px;
+    color:#ffffff;
+}
+
+.enter-btn{
+    margin-top:40px;
+    padding:18px 60px;
+    border:none;
+    border-radius:40px;
+    font-size:28px;
+    font-weight:bold;
+    color:#fff;
+    cursor:pointer;
+    background:linear-gradient(90deg,#7c4dff,#00d4ff,#ff00a8);
+    box-shadow:0 0 25px #00d4ff;
+    transition:.25s;
+}
+
+.enter-btn:hover{
+    transform:translateY(-5px) scale(1.05);
+    box-shadow:0 0 35px #ff00a8;
+}
+
+#mainPage{
+    display:none;
+    animation:showUp 1s ease;
+}
+
+@keyframes showUp{
+from{
+    opacity:0;
+    transform:translateY(40px);
+}
+to{
+    opacity:1;
+    transform:translateY(0);
+}
+}
+
+/* NAVBAR */
+nav{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:28px 60px;
+}
+
+.logo{
+    font-size:38px;
+    font-weight:700;
+    color:#7c4dff;
+}
+
+nav ul{
+    display:flex;
+    gap:30px;
+    list-style:none;
+}
+
+nav a{
+    color:#fff;
+    text-decoration:none;
+    font-size:20px;
+    cursor:pointer;
+}
+
+nav a:hover{
+    color:#00f5ff;
+}
+
+/* HERO */
+.hero{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:60px;
+}
+
+.hero-text h1{
+    font-size:78px;
+    line-height:1.1;
+    background:linear-gradient(90deg,#7c4dff,#00d4ff);
+    -webkit-background-clip:text;
+    color:transparent;
+}
+
+.hero-text p{
+    margin:25px 0;
+    font-size:26px;
+    color:#cfcfff;
+    max-width:700px;
+}
+
+.btn{
+    display:inline-block;
+    padding:18px 34px;
+    border-radius:35px;
+    background:linear-gradient(90deg,#7c4dff,#00d4ff);
+    color:#fff;
+    text-decoration:none;
+    font-size:22px;
+    cursor:pointer;
+}
+
+/* PROFILE PHOTO */
+.photo{
+    width:300px;
+    height:300px;
+    border-radius:50%;
+    border:5px solid #00f5ff;
+    overflow:hidden;
+    box-shadow:0 0 35px #00f5ff;
+    animation:floatPhoto 3s ease-in-out infinite;
+}
+
+.photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+}
+
+@keyframes floatPhoto{
+0%,100%{transform:translateY(0);}
+50%{transform:translateY(-20px);}
+}
+
+/* SECTION */
+.section{
+    padding:20px 60px 60px;
+}
+
+.section h2{
+    font-size:48px;
+    color:#00d4ff;
+    margin-bottom:25px;
+}
+
+.grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:24px;
+}
+
+.card{
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(10px);
+    padding:28px;
+    border-radius:25px;
+    border:2px solid rgba(0,245,255,.5);
+    box-shadow:0 0 20px rgba(0,245,255,.15);
+    transition:.25s;
+}
+
+.card:hover{
+    transform:translateY(-15px) rotate(2deg) scale(1.03);
+    box-shadow:0 0 30px #00f5ff;
+}
+
+.card h3{
+    font-size:30px;
+    margin-bottom:12px;
+}
+
+.card p{
+    font-size:22px;
+    color:#ddd;
+    line-height:1.5;
+}
+
+.hidden{
+    display:none;
+}
+
+footer{
+    text-align:center;
+    padding:25px;
+    color:#aaa;
+}
+
+@media(max-width:900px){
+
+.big-title{
+    font-size:55px;
+}
+
+.sub-title{
+    font-size:20px;
+}
+
+.enter-btn{
+    font-size:22px;
+    padding:15px 40px;
+}
+
+.hero{
+    flex-direction:column;
+    gap:30px;
+    text-align:center;
+}
+
+.hero-text h1{
+    font-size:54px;
+}
+
+nav{
+    padding:20px;
+}
+
+.section{
+    padding:20px;
+}
+}
+</style>
+</head>
+
+<body>
+
+<!-- ENTER PAGE -->
+<div id="intro">
+    <div class="arcade-box">
+        <div class="big-title">JONARD<br>PORTFOLIO</div>
+        <div class="sub-title">2026 Edition</div>
+        <button class="enter-btn" onclick="enterSite()">ENTER</button>
+    </div>
+</div>
+
+<!-- MAIN WEBSITE -->
+<div id="mainPage">
+
+<nav>
+<div class="logo">Jonard Portfolio</div>
+
+<ul>
+<li><a onclick="showProfile()">Profile</a></li>
+<li><a onclick="showAbout()">About</a></li>
+<li><a onclick="showContact()">Contact</a></li>
+</ul>
+</nav>
+
+<section class="hero">
+
+<div class="hero-text">
+
+<!-- CHANGED HEADLINE -->
+<h1>Learn. Build. Repeat.</h1>
+
+<!-- CHANGED SUB HEADLINE -->
+<p>
+A showcase of my academic journey and the technical skills I'm honing along the way.
+</p>
+
+<a class="btn" onclick="showProfile()">Profile</a>
+</div>
+
+<div style="text-align:center;">
+
+<div class="photo">
+<img src="yourphoto.jpg">
+</div>
+
+<div style="margin-top:18px;font-size:28px;font-weight:bold;">
+Jonard Rhey M. Barsalote
+</div>
+
+</div>
+
+</section>
+
+<section class="section">
+
+<div id="profileBox">
+<h2>Personal Info</h2>
+
+<div class="card" style="max-width:900px;">
+<h3>About Me</h3>
+<p>
+I am Jonard Rhey M. Barsalote. I live in Poblacion Occidental Consolacion, Cebu.
+I'm 22 years old.
+</p>
+</div>
+</div>
+
+<div id="aboutBox" class="hidden">
+<h2>About</h2>
+
+<div class="grid">
+
+<div class="card">
+<h3>Achievements</h3>
+<p>
+Grade 3–6 Folk Dance Champion (District & Provincial),
+Grade 7–9 Chess Champion,
+Senior High Dance Sport Champion.
+</p>
+</div>
+
+<div class="card">
+<h3>Sports</h3>
+<p>Chess, Basketball, Badminton, Volleyball</p>
+</div>
+
+<div class="card">
+<h3>Hobbies</h3>
+<p>Guitar, Playing Mobile Games</p>
+</div>
+
+</div>
+</div>
+
+<div id="contactBox" class="hidden">
+<h2>Contact</h2>
+
+<div class="card" style="max-width:900px;">
+<h3>Contact Information</h3>
+
+<p><b>Full Name:</b> Jonard Rhey M. Barsalote</p><br>
+<p><b>Email Address:</b> jonardbarsalote13@gmail.com</p><br>
+<p><b>Contact No.:</b> 09068894350</p><br>
+<p><b>Location:</b> Poblacion Occidental Consolacion, Cebu</p><br>
+<p><b>Emergency Contact Name:</b> Jessyl Espra</p>
+<p><b>Emergency Contact No.:</b> 09068189398</p>
+
+</div>
+</div>
+
+</section>
+
+<footer>
+© 2026 Jonard Rhey M. Barsalote
+</footer>
+
+</div>
+
+<script>
+function enterSite(){
+let intro = document.getElementById("intro");
+
+intro.classList.add("fade-out");
+
+setTimeout(function(){
+intro.style.display="none";
+document.getElementById("mainPage").style.display="block";
+document.body.style.overflow="auto";
+},1000);
+}
+
+function showProfile(){
+document.getElementById("profileBox").style.display="block";
+document.getElementById("aboutBox").style.display="none";
+document.getElementById("contactBox").style.display="none";
+}
+
+function showAbout(){
+document.getElementById("profileBox").style.display="none";
+document.getElementById("aboutBox").style.display="block";
+document.getElementById("contactBox").style.display="none";
+}
+
+function showContact(){
+document.getElementById("profileBox").style.display="none";
+document.getElementById("aboutBox").style.display="none";
+document.getElementById("contactBox").style.display="block";
+}
+</script>
+
+</body>
+</html>
